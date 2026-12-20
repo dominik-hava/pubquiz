@@ -1,0 +1,145 @@
+# ═════════════════════════════════════════════════════════════
+#  KVÍZ – šablona
+#
+#  Jak to funguje:
+#   • Text piš vždy do "uvozovek". Řádky začínající # jsou poznámky.
+#   • Soubor má tři úrovně:  kvíz → kola → témata → otázky
+#       [quiz]                       jednou na začátku
+#       [[round]]                    každé kolo začíná tímhle řádkem
+#       [[round.topic]]              téma v kole (kolo může mít jedno i víc témat)
+#       [[round.topic.question]]     každá otázka tématu
+#       [round.guess]                tipovačka na konci kola
+#   • Kol může být kolik chceš (1, 5, 20…), otázek v tématu taky.
+#   • Obrázky, zvuky a videa patří do složky media/ vedle index.html.
+# ═════════════════════════════════════════════════════════════
+
+[quiz]
+title = "Silvestrovský kvíz"
+subtitle = "U Zlatého soudku · 31. 12. 2026"
+timer = 60                 # výchozí časovač v sekundách (klávesa T)
+handin_timer = 60          # časovač na snímku „Odevzdejte archy“
+# show_intro = false       # vypne úvodní snímek
+# show_rules = false       # vypne snímek s pravidly
+# rules = ["Správná odpověď = 1 bod.", "Žádné telefony."]   # vlastní pravidla
+
+
+# ─────────────────────────────────────────────────────────────
+#  KOLO 1 · dvě témata po pěti otázkách
+# ─────────────────────────────────────────────────────────────
+[[round]]
+author = "Dom"
+
+  [[round.topic]]
+  name = "Zeměpis"
+  icon = "globe"            # ikona tématu: mug, music, globe, flask, ball, film, book
+
+    # Otevřená otázka
+    [[round.topic.question]]
+    type = "open"
+    text = "Jak se jmenuje nejvyšší hora Slovenska?"
+    answer = "Gerlachovský štít"
+
+    # Doplňovačka – mezeru označ třemi podtržítky ___
+    [[round.topic.question]]
+    type = "fill"
+    prompt = "Doplňte přísloví"
+    text = "Bez práce nejsou ___."
+    answer = "koláče"
+    accept = "koláčky"        # nepovinné: co dalšího uznáváme
+
+    # Výběr ze 4
+    [[round.topic.question]]
+    type = "choice"
+    text = "Které město je hlavním městem Kanady?"
+    options = ["Toronto", "Ottawa", "Montreal", "Vancouver"]
+    correct = "B"
+
+    # Výběr s víc správnými odpověďmi
+    [[round.topic.question]]
+    type = "choice"
+    text = "Které z těchto států sousedí s Českem?"
+    options = ["Rakousko", "Maďarsko", "Polsko", "Slovinsko"]
+    correct = ["A", "C"]
+    note = "Může být víc správných odpovědí"
+
+    # Spojování dvojic
+    [[round.topic.question]]
+    type = "pairs"
+    text = "Přiřaďte hlavní města ke státům"
+    left = ["Slovinsko", "Chorvatsko", "Slovensko", "Rakousko"]
+    right = ["Bratislava", "Vídeň", "Lublaň", "Záhřeb"]
+    correct = "1C 2D 3A 4B"
+    note = "½ bodu za každou správnou dvojici"
+
+  [[round.topic]]
+  name = "Kultura"
+  icon = "film"
+
+    # Obrázek
+    [[round.topic.question]]
+    type = "image"
+    text = "Ve kterém městě stojí tato stavba?"
+    file = "stavba.jpg"
+    answer = "Barcelona"
+    # answer_file = "stavba-cela.jpg"   # nepovinné: jiný obrázek u odpovědi
+
+    # Video – start a end jsou nepovinné (sekundy)
+    [[round.topic.question]]
+    type = "video"
+    text = "Ze kterého filmu je tato scéna?"
+    file = "scena.mp4"
+    start = 12
+    end = 32
+    answer = "Pelíšky"
+
+    # Zvuk
+    [[round.topic.question]]
+    type = "audio"
+    text = "Kdo zpívá tuto píseň?"
+    file = "pisen.mp3"
+    start = 30
+    end = 50
+    answer = "Lucie"
+    note = "Ukázka zazní dvakrát"
+
+    [[round.topic.question]]
+    type = "open"
+    text = "Vyjmenujte tři barvy české vlajky."
+    answer = "bílá, červená, modrá"
+    timer = 90                # tahle otázka má delší časovač
+
+    [[round.topic.question]]
+    type = "open"
+    text = "Kolik kláves má standardní klavír?"
+    answer = "88"
+
+  # Tipovačka patří ke kolu – piš ji až za poslední otázku kola
+  [round.guess]
+  text = "Kolik schodů vede na vyhlídku Petřínské rozhledny?"
+  answer = "299"
+
+
+# ─────────────────────────────────────────────────────────────
+#  KOLO 2 · jedno téma (kolo může být i kratší)
+# ─────────────────────────────────────────────────────────────
+[[round]]
+author = "Petra"
+
+  [[round.topic]]
+  name = "Hudba 90. let"
+  icon = "music"
+
+    [[round.topic.question]]
+    type = "open"
+    text = "Která skupina nahrála album Nevermind?"
+    answer = "Nirvana"
+
+    [[round.topic.question]]
+    type = "choice"
+    text = "Ve kterém roce vyšla píseň Wannabe od Spice Girls?"
+    options = ["1994", "1996", "1998", "2000"]
+    correct = "B"
+
+  [round.guess]
+  text = "Kolik kusů se prodalo alba Thriller (v milionech)?"
+  answer = "70"
