@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pub kvíz</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<main id="start">
+  <div class="panel">
+    <h1>Pub kvíz</h1>
+    <p>Otevři složku s kolem: soubor <b>kolo.toml</b> a vedle něj složka <b>media/</b> s obrázky, zvuky a videi.</p>
+    <div class="btns">
+      <button class="primary" id="pickDir">Otevřít složku s kolem</button>
+      <button id="pickFile">Otevřít jen .toml soubor</button>
+      <button id="loadSample">Ukázkové kolo</button>
+    </div>
+    <div class="drop" id="drop">…nebo sem přetáhni složku s kolem</div>
+    <input type="file" id="dirInput" webkitdirectory multiple hidden>
+    <input type="file" id="fileInput" accept=".toml,text/plain" hidden>
+    <div id="report"></div>
+    <h2>Ovládání</h2>
+    <div class="keys">
+      <b>→ · PageDown · mezerník</b><span>další snímek / odhalit odpověď</span>
+      <b>← · PageUp</b><span>zpět</span>
+      <b>T</b><span>spustit časovač (dokud běží, snímky nejdou přepnout)</span>
+      <b>podržet T 3 s</b><span>zrušit časovač</span>
+      <b>mezerník</b><span>u zvuku a videa přehrát / pauza</span>
+      <b>Enter</b><span>u obrázku zobrazit přes celou obrazovku</span>
+      <b>F</b><span>celá obrazovka · <b>Esc</b> zpět sem · <b>?</b> nápověda</span>
+    </div>
+  </div>
+</main>
+
+<div id="stage" aria-live="polite"></div>
+<div id="help"></div>
+
+<script src="js/toml.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
