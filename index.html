@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pub kvíz</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -11,11 +12,13 @@
 <!-- Úvodní obrazovka: vidí ji jen moderátor před spuštěním -->
 <main id="start" tabindex="-1">
   <div class="panel">
-    <h1>Pub kvíz</h1>
-    <p>Otevři soubor s kvízem (.toml). Obrázky, zvuky a videa musí být ve složce <b>media/</b> vedle tohoto souboru index.html.</p>
-    <div><button class="btn primary" id="open-quiz">Otevřít kvíz (.toml)</button></div>
-    <input type="file" id="quiz-file" accept=".toml" hidden>
-    <div id="report" hidden></div>
+    <div class="panel-head">
+      <h1>Pub kvíz</h1>
+      <button class="btn" id="reload">Načíst znovu</button>
+    </div>
+    <p class="muted-light">Kvízy se načítají ze složky <b>quizzes/</b>. Vyber jeden a spusť ho.</p>
+    <div id="quiz-list" role="radiogroup" aria-label="Kvízy"></div>
+    <section id="quiz-details" hidden></section>
 
     <h2>Ovládání</h2>
     <div class="keys" id="keys">
@@ -50,16 +53,6 @@
 <!-- Nápověda během kvízu (klávesa ?) -->
 <div id="help" hidden></div>
 
-<script src="js/vendor/smol-toml.js"></script>
-<script src="js/util.js"></script>
-<script src="js/quiz-model.js"></script>
-<script src="js/media-check.js"></script>
-<script src="js/slides.js"></script>
-<script src="js/views.js"></script>
-<script src="js/media-player.js"></script>
-<script src="js/timer.js"></script>
-<script src="js/confirm-dialog.js"></script>
-<script src="js/presenter.js"></script>
-<script src="js/main.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

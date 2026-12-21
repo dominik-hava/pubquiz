@@ -1,38 +1,56 @@
 # Pub kvíz
 
-Prezentace hospodského kvízu. Čisté HTML + JavaScript, bez npm a bez internetu:
-otevři `index.html` v Chrome (nebo Edge), klikni **Otevřít kvíz (.toml)** a vyber soubor s kvízem.
+Prezentace hospodského kvízu v prohlížeči. Žádné npm ani internet, jen Node.js na spuštění malého serveru.
 
-## Soubor s kvízem
+## Spuštění
 
-Celý kvíz (libovolný počet kol) je v jednom `.toml` souboru, např. `silvestr.toml`.
-Vzor se všemi typy otázek a poznámkami je v `kviz-sablona.toml`.
+- **macOS:** dvakrát klikni na `start.command` (poprvé možná pravým tlačítkem → Otevřít).
+- **Jinde:** `node server.js --open` (Node 18+).
+
+Otevře se úvodní obrazovka se všemi kvízy ze složky `quizzes/`. Vyber kvíz,
+případně kolo, od kterého začít, a klikni **Spustit kvíz**. Po úpravě souboru stačí **Načíst znovu**.
+
+Server běží jen na tomhle počítači (`127.0.0.1`). Bez Node.js jde použít i
+`python3 -m http.server`, jen u zvuku a videa s nastaveným začátkem nemusí fungovat přetáčení.
+
+## Kvízy
+
+Každý kvíz je jeden `.toml` soubor ve složce `quizzes/` a může mít libovolný počet kol.
+Vzor se všemi typy otázek je v `kviz-sablona.toml`.
 
 ```toml
-[quiz]                        # název, podnázev, časovače, pravidla
+[quiz]
 title = "Silvestrovský kvíz"
 
-[[round]]                     # každé kolo
+[[round]]
 author = "Dom"
 
-  [[round.topic]]             # téma v kole (může jich být víc)
+  [[round.topic]]
   name = "Zeměpis"
 
-    [[round.topic.question]]  # otázka
+    [[round.topic.question]]
     type = "open"
     text = "Jak se jmenuje nejvyšší hora Slovenska?"
     answer = "Gerlachovský štít"
 
-  [round.guess]               # tipovačka kola (za poslední otázkou kola)
+  [round.guess]
   text = "Kolik schodů vede na vyhlídku Petřínské rozhledny?"
   answer = "299"
 ```
 
 Typy otázek: `open`, `fill` (mezera `___`), `choice` (i víc správných), `pairs`, `image`, `video`, `audio`.
-Obrázky, zvuky a videa patří do složky `media/` vedle `index.html` (`file = "pisen.mp3"`,
-klidně i podsložka: `file = "silvestr/pisen.mp3"`).
-Po otevření aplikace soubor zkontroluje: chyby v zápisu (s číslem řádku), chybějící odpovědi
-a soubory v `media/`.
+
+Obrázky, zvuky a videa patří do podsložky se jménem kvízu:
+
+```
+quizzes/
+  silvestr.toml
+  silvestr/
+    pisen.mp3          → file = "silvestr/pisen.mp3"
+```
+
+Aplikace při výběru kvízu ukáže chyby (s číslem řádku), chybějící odpovědi i soubory, které nenašla.
+Obsah složky `quizzes/` je v `.gitignore`, aby otázky neskončily v repozitáři.
 
 ## Ovládání
 
@@ -48,32 +66,28 @@ a soubory v `media/`.
 | Q · Esc | ukončit kvíz (potvrzuje se kliknutím myší) |
 | ? | nápověda |
 
-Pořadí v každém kole: úvod kola → otázky (před dalším tématem snímek „Nové téma“) → tipovačka
-→ odevzdání archů → odpovědi → konec kola.
-
 ## Odpovědní arch
 
 `arch.html` → Vytisknout (A4). Jeden arch na tým a kolo.
 
 ## Kód
 
-Skripty se načítají v pořadí z `index.html` a přidávají se do jmenného prostoru `PubQuiz`
-(ES moduly by z `file://` nefungovaly). Až pojede aplikace přes lokální server,
-jde z nich jednoduše udělat `import` / `export`.
+ES moduly bez build kroku, vstupní bod je `js/main.js`.
 
 | Soubor | Co dělá |
 |---|---|
-| `js/vendor/smol-toml.js` | parser TOML ([smol-toml](https://github.com/squirrelchat/smol-toml), BSD-3) |
-| `js/util.js` | escapování textu, ikony, formát času, cesty k médiím |
-| `js/quiz-model.js` | načtení a kontrola `.toml`, typy otázek (`QUESTION_TYPES`) |
-| `js/media-check.js` | kontrola, že soubory v `media/` existují |
-| `js/slides.js` | z kvízu udělá seznam snímků (pořadí) |
-| `js/views.js` | HTML každého druhu snímku a těla otázek / odpovědí |
-| `js/media-player.js` | přehrávání zvuku a videa na snímku |
-| `js/timer.js` | časovač (kroužek, podržení T, pípnutí) |
-| `js/confirm-dialog.js` | dialog „Ukončit kvíz?“ |
+| `server.js` | lokální server: soubory, výpis složek, přetáčení médií (range requests) |
+| `js/main.js` | úvodní obrazovka: seznam kvízů, detail, spuštění |
+| `js/quiz-library.js` | najde `.toml` v `quizzes/`, načte je a zkontroluje média |
+| `js/quiz-model.js` | převod a kontrola TOML, typy otázek (`QUESTION_TYPES`) |
+| `js/slides.js` | pořadí snímků |
+| `js/views.js` | HTML snímků a těla otázek / odpovědí |
 | `js/presenter.js` | promítání: klávesy, navigace, odhalování odpovědí |
-| `js/main.js` | úvodní obrazovka: otevření souboru, přehled, spuštění |
+| `js/timer.js` | časovač |
+| `js/media-player.js` | přehrávání zvuku a videa |
+| `js/confirm-dialog.js` | dialog „Ukončit kvíz?“ |
+| `js/util.js` | escapování, ikony, čas, české tvary slov |
+| `js/vendor/smol-toml/` | parser TOML ([smol-toml](https://github.com/squirrelchat/smol-toml) 1.9.1, BSD-3) |
 | `css/app.css` | vzhled; barvy v `:root` |
 
 Nový typ otázky: přidej ho do `QUESTION_TYPES` v `quiz-model.js` a jeho vzhled

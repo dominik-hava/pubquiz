@@ -1,0 +1,3 @@
+quizzes/*
+!quizzes/README.txt
+.DS_Store

@@ -10,7 +10,9 @@
 #       [[round.topic.question]]     každá otázka tématu
 #       [round.guess]                tipovačka na konci kola
 #   • Kol může být kolik chceš (1, 5, 20…), otázek v tématu taky.
-#   • Obrázky, zvuky a videa patří do složky media/ vedle index.html.
+#   • Hotový kvíz ulož do složky quizzes/, aplikace ho sama najde.
+#   • Obrázky, zvuky a videa dej do podsložky s názvem kvízu, např.
+#     quizzes/silvestr/pisen.mp3, a v otázce napiš file = "silvestr/pisen.mp3".
 # ═════════════════════════════════════════════════════════════
 
 [quiz]
@@ -79,15 +81,15 @@ author = "Dom"
     [[round.topic.question]]
     type = "image"
     text = "Ve kterém městě stojí tato stavba?"
-    file = "stavba.jpg"
+    file = "silvestr/stavba.jpg"
     answer = "Barcelona"
-    # answer_file = "stavba-cela.jpg"   # nepovinné: jiný obrázek u odpovědi
+    # answer_file = "silvestr/stavba-cela.jpg"   # nepovinné: jiný obrázek u odpovědi
 
     # Video – start a end jsou nepovinné (sekundy)
     [[round.topic.question]]
     type = "video"
     text = "Ze kterého filmu je tato scéna?"
-    file = "scena.mp4"
+    file = "silvestr/scena.mp4"
     start = 12
     end = 32
     answer = "Pelíšky"
@@ -96,7 +98,7 @@ author = "Dom"
     [[round.topic.question]]
     type = "audio"
     text = "Kdo zpívá tuto píseň?"
-    file = "pisen.mp3"
+    file = "silvestr/pisen.mp3"
     start = 30
     end = 50
     answer = "Lucie"
