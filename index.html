@@ -1,58 +1,13 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pub kvíz</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Pub kvíz</title>
 </head>
 <body>
-
-<!-- Úvodní obrazovka: vidí ji jen moderátor před spuštěním -->
-<main id="start" tabindex="-1">
-  <div class="panel">
-    <div class="panel-head">
-      <h1>Pub kvíz</h1>
-      <button class="btn" id="reload">Načíst znovu</button>
-    </div>
-    <p class="muted-light">Kvízy se načítají ze složky <b>quizzes/</b>. Vyber jeden a spusť ho.</p>
-    <div id="quiz-list" role="radiogroup" aria-label="Kvízy"></div>
-    <section id="quiz-details" hidden></section>
-
-    <h2>Ovládání</h2>
-    <div class="keys" id="keys">
-      <b>→ · PageDown · mezerník</b><span>další snímek / odhalit odpověď</span>
-      <b>← · PageUp</b><span>zpět</span>
-      <b>T</b><span>spustit časovač (dokud běží, snímky nejdou přepnout)</span>
-      <b>podržet T 3 s</b><span>zrušit časovač</span>
-      <b>mezerník</b><span>u zvuku a videa přehrát / pauza</span>
-      <b>Enter</b><span>obrázek přes celou obrazovku</span>
-      <b>F</b><span>celá obrazovka</span>
-      <b>Q · Esc</b><span>ukončit kvíz (potvrzuje se myší)</span>
-      <b>?</b><span>tahle nápověda během kvízu</span>
-    </div>
-  </div>
-</main>
-
-<!-- Snímek 1920×1080 -->
-<div id="stage" aria-live="polite"></div>
-
-<!-- Potvrzení ukončení -->
-<div id="quit-dialog" role="dialog" aria-modal="true" aria-labelledby="quit-title" hidden>
-  <div class="box">
-    <h2 id="quit-title">Ukončit kvíz?</h2>
-    <p>Vrátíš se na úvodní obrazovku. Potvrdit jde jen kliknutím myší.</p>
-    <div class="buttons">
-      <button class="btn plain" data-action="no">Ne, pokračovat</button>
-      <button class="btn primary" data-action="yes">Ano, ukončit</button>
-    </div>
-  </div>
-</div>
-
-<!-- Nápověda během kvízu (klávesa ?) -->
-<div id="help" hidden></div>
-
-<script type="module" src="js/main.js"></script>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

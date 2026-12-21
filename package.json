@@ -1,0 +1,19 @@
+{
+  "name": "pubquiz",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite build && python3 server.py --open"
+  },
+  "dependencies": {
+    "smol-toml": "1.9.1"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "svelte": "5.63.0",
+    "vite": "8.4.4"
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Odpovědní arch</title>
+<style>
+@font-face { font-family: Kreon; font-weight: 300 700; src: url(fonts/kreon-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: Kreon; font-weight: 300 700; src: url(fonts/kreon-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ddd; font-family: Kreon, Georgia, serif; color: #1D3A2B; }
+.page { width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; padding: 14mm 15mm; display: flex; flex-direction: column; gap: 5mm; }
+.head { display: flex; justify-content: space-between; align-items: center; border: 0.6mm solid #1D3A2B; border-radius: 4mm; padding: 4mm 6mm; }
+.head h1 { margin: 0; font-size: 26pt; line-height: 1; }
+.head span { font-size: 11pt; color: #5E6F64; }
+.field { display: flex; align-items: flex-end; gap: 3mm; font-size: 13pt; font-weight: 600; }
+.field i { flex: 1; height: 9mm; border-bottom: 0.4mm solid #1D3A2B; }
+.field i.short { flex: none; width: 22mm; }
+.rows { display: flex; flex-direction: column; gap: 2.6mm; margin-top: 1mm; }
+.r { display: flex; align-items: center; gap: 4mm; }
+.r b { flex: none; width: 9mm; height: 9mm; border: 0.5mm solid #1D3A2B; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12pt; }
+.r i { flex: 1; height: 12.5mm; border-bottom: 0.35mm solid #B7C2B9; }
+.tip { display: flex; align-items: center; gap: 4mm; border: 0.5mm solid #1D3A2B; border-radius: 4mm; padding: 3mm 5mm; }
+.tip b { font-size: 15pt; }
+.tip i { flex: 1; height: 10mm; border-bottom: 0.35mm solid #B7C2B9; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+.foot p { margin: 0; font-size: 9.5pt; line-height: 1.45; color: #5E6F64; }
+.score { display: flex; align-items: flex-end; gap: 2mm; border: 0.4mm solid #1D3A2B; border-radius: 4mm; padding: 2mm 4mm; font-size: 13pt; font-weight: 600; }
+.score i { width: 14mm; height: 6mm; border-bottom: 0.4mm solid #1D3A2B; }
+.score span { font-weight: 400; }
+.bar { text-align: center; margin: 8mm 0 0; font-size: 12pt; }
+.bar button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 2px solid #1D3A2B; background: #E9B949; cursor: pointer; }
+@media print { body { background: none; } .page { margin: 0; } .bar { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="print()">Vytisknout</button> · Kolik archů: jeden na tým a kolo</div>
+<div class="page">
+  <div class="head"><h1>Odpovědní arch</h1><span>Kvízový večer</span></div>
+  <div class="field">Tým<i></i></div>
+  <div class="field">Kolo<i class="short"></i></div>
+  <div class="rows">
+    <div class="r"><b>1</b><i></i></div><div class="r"><b>2</b><i></i></div><div class="r"><b>3</b><i></i></div>
+    <div class="r"><b>4</b><i></i></div><div class="r"><b>5</b><i></i></div><div class="r"><b>6</b><i></i></div>
+    <div class="r"><b>7</b><i></i></div><div class="r"><b>8</b><i></i></div><div class="r"><b>9</b><i></i></div>
+    <div class="r"><b style="font-size:10pt">10</b><i></i></div>
+  </div>
+  <div class="tip"><b>Tipovačka</b><i></i></div>
+  <div class="foot">
+    <p>Pište čitelně. Dvě odpovědi na jednu otázku = špatně.<br>U dvojic pište např. 1C, 2A… U výběru stačí písmeno.</p>
+    <div class="score">Body<i></i><span>/ 11</span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,3 +1,4 @@
 quizzes/*
 !quizzes/README.txt
+node_modules/
 .DS_Store

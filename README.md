@@ -1,6 +1,6 @@
 # Pub kvíz
 
-Prezentace hospodského kvízu v prohlížeči. Žádné npm ani internet, jen Python 3 na spuštění malého serveru.
+Prezentace hospodského kvízu v prohlížeči a editor kvízů. Na spuštění stačí Python 3, npm je potřeba jen při vývoji.
 
 ## Spuštění
 
@@ -10,10 +10,22 @@ Prezentace hospodského kvízu v prohlížeči. Žádné npm ani internet, jen P
 Na Macu je Python součástí Xcode Command Line Tools (`xcode-select --install`).
 
 Otevře se úvodní obrazovka se všemi kvízy ze složky `quizzes/`. Vyber kvíz,
-případně kolo, od kterého začít, a klikni **Spustit kvíz**. Po úpravě souboru stačí **Načíst znovu**.
+případně kolo, od kterého začít, a klikni **Spustit kvíz**. Po ruční úpravě souboru stačí **Načíst znovu**.
 
 Server běží jen na tomhle počítači (`127.0.0.1`). Oproti `python3 -m http.server` umí
 range requests, takže zvuk a video můžou začít uprostřed souboru (`start`, `end`).
+
+## Editor kvízů
+
+**Nový kvíz** na úvodní obrazovce otevře editor, **Upravit** otevře vybraný kvíz.
+
+- vlevo obsah kvízu (kola → témata → otázky, tipovačka), vpravo formulář vybrané položky,
+  uprostřed náhled snímku tak, jak bude na projektoru (přepínač Otázka / Odpověď),
+- obrázek, zvuk nebo video stačí přetáhnout do pole – zkopíruje se do `quizzes/<kvíz>/`,
+- **Uložit** (nebo Cmd+S) zapíše `quizzes/<kvíz>.toml`; chybějící věci jsou v obsahu označené tečkou.
+
+Editor soubor při uložení přepíše celý, takže z něj zmizí komentáře (`# …`). Kdo chce psát
+ručně, může dál vycházet z `kviz-sablona.toml`.
 
 ## Kvízy
 
@@ -70,29 +82,29 @@ Obsah složky `quizzes/` je v `.gitignore`, aby otázky neskončily v repozitá�
 
 ## Odpovědní arch
 
-`arch.html` → Vytisknout (A4). Jeden arch na tým a kolo.
+Odkaz je na úvodní obrazovce (`/arch.html`) → Vytisknout (A4). Jeden arch na tým a kolo.
 
-## Kód
+## Vývoj
 
-ES moduly bez build kroku, vstupní bod je `js/main.js`.
+Svelte 5 + Vite. Sestavená aplikace je v `dist/` (je v gitu, aby šla spustit bez npm),
+Python server ji jen servíruje a ukládá kvízy a média.
 
-| Soubor | Co dělá |
+```sh
+npm install
+python3 server.py        # API a soubory z quizzes/ na :8000
+npm run dev              # Vite na :5173, /api a /quizzes přeposílá na :8000
+npm run build            # sestaví dist/ – po změně kódu commitni i dist/
+```
+
+| Složka | Co v ní je |
 |---|---|
-| `server.py` | lokální server (jen standardní knihovna Pythonu): soubory, výpis složek, range requests |
-| `js/main.js` | úvodní obrazovka: seznam kvízů, detail, spuštění |
-| `js/quiz-library.js` | najde `.toml` v `quizzes/`, načte je a zkontroluje média |
-| `js/quiz-model.js` | převod a kontrola TOML, typy otázek (`QUESTION_TYPES`) |
-| `js/slides.js` | pořadí snímků |
-| `js/views.js` | HTML snímků a těla otázek / odpovědí |
-| `js/presenter.js` | promítání: klávesy, navigace, odhalování odpovědí |
-| `js/timer.js` | časovač |
-| `js/media-player.js` | přehrávání zvuku a videa |
-| `js/confirm-dialog.js` | dialog „Ukončit kvíz?“ |
-| `js/util.js` | escapování, ikony, čas, české tvary slov |
-| `js/vendor/smol-toml/` | parser TOML ([smol-toml](https://github.com/squirrelchat/smol-toml) 1.9.1, BSD-3) |
-| `css/app.css` | vzhled; barvy v `:root` |
+| `src/lib/quiz/` | načtení a kontrola TOML (`model.js`), pořadí snímků (`slides.js`), komunikace se serverem (`api.js`) |
+| `src/lib/slides/` | vykreslení snímků – sdílí je prezentace i náhled v editoru |
+| `src/lib/present/` | prezentace: klávesy, časovač, ovládání médií |
+| `src/lib/builder/` | editor: koncept kvízu a převod do TOML (`draft.js`), stav editoru (`store.svelte.js`), formuláře |
+| `src/lib/home/` | úvodní obrazovka |
+| `src/lib/ui/` | potvrzovací dialog, nápověda, celá obrazovka |
+| `server.py` | statický server s range requests + API `GET /api/quizzes`, `PUT /api/quizzes/<soubor>.toml`, `POST /api/media/<kvíz>/<soubor>` |
 
-Nový typ otázky: přidej ho do `QUESTION_TYPES` v `quiz-model.js` a jeho vzhled
-do `questionBody` / `answerBody` ve `views.js`.
-
-Font Kreon je přibalený (SIL OFL, `fonts/OFL.txt`).
+Zápis přes API přijímá server jen z `localhost` s hlavičkou `X-Pubquiz: 1`, aby do složky nemohla zapisovat cizí stránka.
+Veškerá komunikace se serverem je v `src/lib/quiz/api.js`, takže pozdější výměna serveru (např. Tauri/Rust) se týká jen jednoho souboru.
