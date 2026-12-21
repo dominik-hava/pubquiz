@@ -1,17 +1,19 @@
 # Pub kvíz
 
-Prezentace hospodského kvízu v prohlížeči. Žádné npm ani internet, jen Node.js na spuštění malého serveru.
+Prezentace hospodského kvízu v prohlížeči. Žádné npm ani internet, jen Python 3 na spuštění malého serveru.
 
 ## Spuštění
 
 - **macOS:** dvakrát klikni na `start.command` (poprvé možná pravým tlačítkem → Otevřít).
-- **Jinde:** `node server.js --open` (Node 18+).
+- **Jinde:** `python3 server.py --open` (Python 3.7+, jen standardní knihovna).
+
+Na Macu je Python součástí Xcode Command Line Tools (`xcode-select --install`).
 
 Otevře se úvodní obrazovka se všemi kvízy ze složky `quizzes/`. Vyber kvíz,
 případně kolo, od kterého začít, a klikni **Spustit kvíz**. Po úpravě souboru stačí **Načíst znovu**.
 
-Server běží jen na tomhle počítači (`127.0.0.1`). Bez Node.js jde použít i
-`python3 -m http.server`, jen u zvuku a videa s nastaveným začátkem nemusí fungovat přetáčení.
+Server běží jen na tomhle počítači (`127.0.0.1`). Oproti `python3 -m http.server` umí
+range requests, takže zvuk a video můžou začít uprostřed souboru (`start`, `end`).
 
 ## Kvízy
 
@@ -76,7 +78,7 @@ ES moduly bez build kroku, vstupní bod je `js/main.js`.
 
 | Soubor | Co dělá |
 |---|---|
-| `server.js` | lokální server: soubory, výpis složek, přetáčení médií (range requests) |
+| `server.py` | lokální server (jen standardní knihovna Pythonu): soubory, výpis složek, range requests |
 | `js/main.js` | úvodní obrazovka: seznam kvízů, detail, spuštění |
 | `js/quiz-library.js` | najde `.toml` v `quizzes/`, načte je a zkontroluje média |
 | `js/quiz-model.js` | převod a kontrola TOML, typy otázek (`QUESTION_TYPES`) |

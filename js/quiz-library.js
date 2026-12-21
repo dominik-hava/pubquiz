@@ -4,7 +4,7 @@ import { mediaUrl } from './util.js';
 export const QUIZ_FOLDER = 'quizzes/';
 
 // Reads the folder listing the web server returns for quizzes/ and keeps the .toml links.
-// Works with server.js as well as `python3 -m http.server` or any server that lists folders.
+// Works with server.py or any other server that lists folders.
 export async function listQuizFiles() {
   const response = await fetch(QUIZ_FOLDER, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Složka ${QUIZ_FOLDER} nejde načíst (${response.status}).`);

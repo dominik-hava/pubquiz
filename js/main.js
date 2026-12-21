@@ -26,7 +26,7 @@ refresh();
 
 async function refresh() {
   if (location.protocol === 'file:') {
-    showListMessage(`Aplikace musí běžet přes lokální server, jinak prohlížeč nesmí číst složku ${QUIZ_FOLDER}. Spusť <b>start.command</b> (nebo <code>node server.js</code>) a otevři adresu, kterou vypíše.`);
+    showListMessage(`Aplikace musí běžet přes lokální server, jinak prohlížeč nesmí číst složku ${QUIZ_FOLDER}. Spusť <b>start.command</b> (nebo <code>python3 server.py</code>) a otevři adresu, kterou vypíše.`);
     return;
   }
 
