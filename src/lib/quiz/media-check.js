@@ -1,5 +1,5 @@
 import { QUESTION_TYPES } from './model.js';
-import { mediaUrl } from '../format.js';
+import { mediaUrl, locationLabel } from '../storage/storage.svelte.js';
 
 // Resolves to one message per media file the browser can't load.
 export async function findMissingMedia(quiz) {
@@ -12,7 +12,7 @@ export async function findMissingMedia(quiz) {
         if (!file) continue;
         const check = canLoad(mediaKind, mediaUrl(file)).then((ok) => {
           if (ok) return null;
-          return `Kolo ${round.number} · otázka ${question.number}: soubor „${file}“ nebyl nalezen ve složce quizzes/.`;
+          return `Kolo ${round.number} · otázka ${question.number}: soubor „${file}“ nebyl nalezen ve složce ${locationLabel()}/.`;
         });
         checks.push(check);
       }

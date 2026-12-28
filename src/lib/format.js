@@ -15,9 +15,4 @@ export const roundsWord = (count) => czechPlural(count, 'kolo', 'kola', 'kol');
 export const questionsWord = (count) => czechPlural(count, 'otázka', 'otázky', 'otázek');
 export const errorsWord = (count) => czechPlural(count, 'chyba', 'chyby', 'chyb');
 
-// Media paths in a quiz are relative to the quizzes/ folder.
-export function mediaUrl(file) {
-  if (!file) return '';
-  if (/^(https?:|data:|blob:)/.test(file)) return file;
-  return '/quizzes/' + String(file).split('/').map(encodeURIComponent).join('/');
-}
+

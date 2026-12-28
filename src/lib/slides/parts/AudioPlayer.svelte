@@ -1,6 +1,7 @@
 <script>
   import { onMount, untrack } from 'svelte';
-  import { mediaUrl, formatTime } from '../../format.js';
+  import { formatTime } from '../../format.js';
+  import { mediaUrl } from '../../storage/storage.svelte.js';
   import { useMediaControl } from '../../present/media-control.js';
   import { Clip } from './clip.svelte.js';
 

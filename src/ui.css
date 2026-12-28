@@ -25,6 +25,12 @@
 .home h2 { font-size: 22px; margin: 10px 0 0; }
 .home code { color: var(--gold); }
 .home a { color: var(--gold); }
+.link.light { color: var(--gold); }
+.error-light { color: #F2A391; }
+.folder-setup { background: rgba(244,239,227,.08); border-radius: 14px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; }
+.folder-setup h2 { margin: 0; font-size: 26px; }
+.folder-setup p { margin: 0; }
+.folder-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
 
 .quiz-list { display: flex; flex-direction: column; gap: 10px; }
 .quiz-list .message { background: rgba(244,239,227,.08); border-radius: 12px; padding: 18px 20px; }

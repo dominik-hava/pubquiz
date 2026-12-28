@@ -1,8 +1,24 @@
 # Pub kvíz
 
-Prezentace hospodského kvízu v prohlížeči a editor kvízů. Na spuštění stačí Python 3, npm je potřeba jen při vývoji.
+Prezentace hospodského kvízu v prohlížeči a editor kvízů. Jde používat dvěma způsoby:
 
-## Spuštění
+- **jako webová stránka** (GitHub Pages) – nic se neinstaluje. Kvízy a média se ukládají do složky,
+  kterou si člověk vybere ve svém počítači, nic se neodesílá na internet. Funguje v Chrome a Edge.
+- **lokálně s Pythonem** – `start.command` nebo `python3 server.py --open`, kvízy jsou ve složce `quizzes/`
+  vedle aplikace. Funguje v jakémkoli prohlížeči.
+
+Aplikace pozná sama, jak běží: když odpovídá server.py, používá `quizzes/`, jinak se zeptá na složku.
+
+## Webová verze (GitHub Pages)
+
+Po každém pushi do `master` ji sestaví a zveřejní `.github/workflows/pages.yml`.
+Jednou je potřeba na GitHubu zapnout **Settings → Pages → Source: GitHub Actions**.
+
+Při první návštěvě aplikace požádá o složku na kvízy (třeba Dokumenty/Kvízy). Prohlížeč si ji pamatuje;
+při další návštěvě stačí potvrdit přístup jedním kliknutím. Ve složce je stejná struktura jako v `quizzes/`,
+takže kvízy jde mezi oběma verzemi přenášet obyčejným zkopírováním.
+
+## Spuštění s Pythonem
 
 - **macOS:** dvakrát klikni na `start.command` (poprvé možná pravým tlačítkem → Otevřít).
 - **Jinde:** `python3 server.py --open` (Python 3.7+, jen standardní knihovna).
@@ -98,7 +114,8 @@ npm run build            # sestaví dist/ – po změně kódu commitni i dist/
 
 | Složka | Co v ní je |
 |---|---|
-| `src/lib/quiz/` | načtení a kontrola TOML (`model.js`), pořadí snímků (`slides.js`), komunikace se serverem (`api.js`) |
+| `src/lib/quiz/` | načtení a kontrola TOML (`model.js`), pořadí snímků (`slides.js`) |
+| `src/lib/storage/` | kde jsou kvízy uložené: `server.js` (server.py), `folder.svelte.js` (složka vybraná v prohlížeči), `storage.svelte.js` vybírá mezi nimi |
 | `src/lib/slides/` | vykreslení snímků – sdílí je prezentace i náhled v editoru |
 | `src/lib/present/` | prezentace: klávesy, časovač, ovládání médií |
 | `src/lib/builder/` | editor: koncept kvízu a převod do TOML (`draft.js`), stav editoru (`store.svelte.js`), formuláře |
@@ -107,4 +124,4 @@ npm run build            # sestaví dist/ – po změně kódu commitni i dist/
 | `server.py` | statický server s range requests + API `GET /api/quizzes`, `PUT /api/quizzes/<soubor>.toml`, `POST /api/media/<kvíz>/<soubor>` |
 
 Zápis přes API přijímá server jen z `localhost` s hlavičkou `X-Pubquiz: 1`, aby do složky nemohla zapisovat cizí stránka.
-Veškerá komunikace se serverem je v `src/lib/quiz/api.js`, takže pozdější výměna serveru (např. Tauri/Rust) se týká jen jednoho souboru.
+Čtení a ukládání kvízů jde jen přes `src/lib/storage/storage.svelte.js`, takže další způsob (např. aplikace v Tauri) znamená přidat jeden modul vedle `server.js` a `folder.svelte.js`.

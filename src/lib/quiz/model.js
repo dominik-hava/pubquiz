@@ -226,3 +226,16 @@ function readQuestion(raw, number, topic, quiz, problems) {
   if (definition.validate) definition.validate(question, problems);
   return question;
 }
+
+// Every picture, sound and video the quiz uses, as written in the file ("silvestr/pisen.mp3").
+export function mediaFilesOf(quiz) {
+  const files = new Set();
+  for (const round of quiz.rounds) {
+    for (const question of round.questions) {
+      if (!QUESTION_TYPES[question.type]?.media) continue;
+      if (question.file) files.add(question.file);
+      if (question.answerFile) files.add(question.answerFile);
+    }
+  }
+  return [...files];
+}

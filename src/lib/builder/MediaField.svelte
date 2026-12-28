@@ -1,6 +1,6 @@
 <script>
   import { useBuilder } from './store.svelte.js';
-  import { uploadMedia } from '../quiz/api.js';
+  import { uploadMedia, locationLabel } from '../storage/storage.svelte.js';
 
   let { label, value = $bindable(''), accept } = $props();
 
@@ -58,5 +58,5 @@
   </div>
   <input type="file" {accept} hidden bind:this={input} onchange={pickFile} />
   {#if error}<p class="field-error">{error}</p>{/if}
-  <p class="field-hint">Uloží se do quizzes/{builder.mediaFolder}/</p>
+  <p class="field-hint">Uloží se do {locationLabel()}/{builder.mediaFolder}/</p>
 </div>

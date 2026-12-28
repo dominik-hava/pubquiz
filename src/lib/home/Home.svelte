@@ -1,7 +1,9 @@
 <script>
   import { onMount } from 'svelte';
   import KeyHelp from '../ui/KeyHelp.svelte';
-  import { loadAllQuizzes } from '../quiz/api.js';
+  import {
+    storage, isReady, loadAllQuizzes, chooseFolder, reopenRememberedFolder, locationLabel
+  } from '../storage/storage.svelte.js';
   import { findMissingMedia } from '../quiz/media-check.js';
   import { roundsWord, questionsWord, errorsWord } from '../format.js';
 
@@ -11,10 +13,32 @@
   let loading = $state(true);
   let loadError = $state('');
   let startRound = $state('');
+  let folderError = $state('');
 
   let selected = $derived(entries.find((entry) => entry.fileName === selectedFile) || null);
 
-  onMount(refresh);
+  onMount(() => {
+    if (isReady()) refresh();
+  });
+
+  async function pickFolder() {
+    folderError = '';
+    try {
+      if (await chooseFolder()) refresh();
+    } catch (error) {
+      folderError = error.message;
+    }
+  }
+
+  async function continueWithFolder() {
+    folderError = '';
+    try {
+      await reopenRememberedFolder();
+      refresh();
+    } catch (error) {
+      folderError = error.message;
+    }
+  }
 
   async function refresh() {
     loading = true;
@@ -54,19 +78,50 @@
     <header class="panel-head">
       <h1>Pub kvíz</h1>
       <div class="actions">
-        <button class="btn" onclick={refresh}>Načíst znovu</button>
-        <button class="btn primary" onclick={onCreate}>Nový kvíz</button>
+        {#if isReady()}
+          <button class="btn" onclick={refresh}>Načíst znovu</button>
+          <button class="btn primary" onclick={onCreate}>Nový kvíz</button>
+        {/if}
       </div>
     </header>
-    <p class="muted-light">Kvízy se načítají ze složky <b>quizzes/</b>. Vyber jeden a spusť ho, nebo ho uprav.</p>
+
+    {#if storage.mode === 'folder' && storage.folderStatus !== 'ready'}
+      <section class="folder-setup">
+        {#if storage.folderStatus === 'unsupported'}
+          <h2>Otevři stránku v Chrome nebo Edge</h2>
+          <p>Kvízy se ukládají do složky ve tvém počítači a to tenhle prohlížeč neumí. Funguje to v Google Chrome a Microsoft Edge.</p>
+        {:else if storage.folderStatus === 'needs-permission'}
+          <h2>Vítej zpátky</h2>
+          <p>Kvízy máš ve složce <b>{storage.folderName}</b>. Prohlížeč se tě teď zeptá, jestli do ní aplikace smí.</p>
+          <div class="folder-actions">
+            <button class="btn primary" onclick={continueWithFolder}>Otevřít složku {storage.folderName}</button>
+            <button class="btn" onclick={pickFolder}>Vybrat jinou složku</button>
+          </div>
+        {:else}
+          <h2>Kam ukládat kvízy?</h2>
+          <p>Kvízy, obrázky, zvuky i videa se ukládají do obyčejné složky v tvém počítači. Nikam se neodesílají, ani na internet.</p>
+          <p>Vytvoř si třeba složku <b>Kvízy</b> v Dokumentech a vyber ji. Prohlížeč se zeptá, jestli do ní aplikace smí ukládat – potvrď to.</p>
+          <div class="folder-actions">
+            <button class="btn primary" onclick={pickFolder}>Vybrat složku</button>
+          </div>
+        {/if}
+        {#if folderError}<p class="error-light">{folderError}</p>{/if}
+      </section>
+    {:else}
+    {#if storage.mode === 'folder'}
+      <p class="muted-light">Kvízy ze složky <b>{storage.folderName}</b> · <button class="link light" onclick={pickFolder}>změnit složku</button></p>
+      {#if folderError}<p class="error-light">{folderError}</p>{/if}
+    {:else}
+      <p class="muted-light">Kvízy se načítají ze složky <b>quizzes/</b>. Vyber jeden a spusť ho, nebo ho uprav.</p>
+    {/if}
 
     <div class="quiz-list" role="radiogroup" aria-label="Kvízy">
       {#if loading}
         <p class="message">Načítám kvízy…</p>
       {:else if loadError}
-        <p class="message">{loadError} Běží server? Spusť <b>start.command</b> nebo <code>python3 server.py</code>.</p>
+        <p class="message">{loadError}{#if storage.mode === 'server'} Běží server? Spusť <b>start.command</b> nebo <code>python3 server.py</code>.{/if}</p>
       {:else if entries.length === 0}
-        <p class="message">Ve složce <b>quizzes/</b> zatím není žádný kvíz. Vytvoř ho tlačítkem <b>Nový kvíz</b>.</p>
+        <p class="message">Ve složce <b>{locationLabel()}</b> zatím není žádný kvíz. Vytvoř ho tlačítkem <b>Nový kvíz</b>.</p>
       {:else}
         {#each entries as entry (entry.fileName)}
           <button class="quiz-item" role="radio" aria-checked={entry === selected} onclick={() => select(entry)}>
@@ -128,10 +183,11 @@
         </div>
       </section>
     {/if}
+    {/if}
 
     <h2>Ovládání při kvízu</h2>
     <KeyHelp />
 
-    <p class="muted-light">Arch pro týmy k vytištění: <a href="/arch.html" target="_blank">arch.html</a> (A4, jeden arch na kolo)</p>
+    <p class="muted-light">Arch pro týmy k vytištění: <a href="arch.html" target="_blank">arch.html</a> (A4, jeden arch na kolo)</p>
   </div>
 </main>

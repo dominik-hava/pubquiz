@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { provideBuilder } from './store.svelte.js';
   import { draftFromData } from './draft.js';
-  import { loadQuizFile, saveQuizFile } from '../quiz/api.js';
+  import { loadQuizFile, saveQuizFile, locationLabel } from '../storage/storage.svelte.js';
   import Outline from './Outline.svelte';
   import Inspector from './Inspector.svelte';
   import Preview from './Preview.svelte';
@@ -85,10 +85,10 @@
       <strong>{builder.draft?.quiz.title || 'Kvíz bez názvu'}</strong>
       {#if builder.isNew}
         <label class="file-name-field">
-          soubor quizzes/<input bind:value={builder.fileName} aria-label="Název souboru" />
+          soubor {locationLabel()}/<input bind:value={builder.fileName} aria-label="Název souboru" />
         </label>
       {:else}
-        <span class="muted">quizzes/{builder.fileName}</span>
+        <span class="muted">{locationLabel()}/{builder.fileName}</span>
       {/if}
     </div>
     <div class="builder-status">

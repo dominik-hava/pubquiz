@@ -3,6 +3,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 // During development Vite serves the app and forwards quiz files and the API to server.py.
 export default defineConfig({
+  base: './',
   plugins: [svelte()],
   server: {
     proxy: {
