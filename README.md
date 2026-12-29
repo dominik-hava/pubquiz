@@ -11,7 +11,7 @@ Aplikace pozná sama, jak běží: když odpovídá server.py, používá `quizz
 
 ## Webová verze (GitHub Pages)
 
-Po každém pushi do `master` ji sestaví a zveřejní `.github/workflows/pages.yml`.
+Po každém pushi do `main` ji sestaví a zveřejní `.github/workflows/pages.yml`.
 Jednou je potřeba na GitHubu zapnout **Settings → Pages → Source: GitHub Actions**.
 
 Při první návštěvě aplikace požádá o složku na kvízy (třeba Dokumenty/Kvízy). Prohlížeč si ji pamatuje;
